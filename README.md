@@ -91,6 +91,7 @@
 | 只有大 QMT，外部 Python 怎么调函数 | [qmt-local-http-bridge](https://www.kimiquant.cn/problems/qmt-local-http-bridge) |
 | 大 QMT 怎么用成 miniQMT（开源 cfquant） | [notes/cfquant-miniqmt-bridge.md](notes/cfquant-miniqmt-bridge.md) · [主站](https://www.kimiquant.cn/notes/cfquant-miniqmt-bridge) |
 | miniQMT 收紧，怎么验证自己还能不能用 | [notes/miniqmt-application-tightened.md](notes/miniqmt-application-tightened.md) · [主站](https://www.kimiquant.cn/problems/qmt-local-http-bridge) |
+| 已有 xtquant 策略，券商只给大 QMT（机制 + 四处报错） | [notes/qmt-desktop-bridge.md](notes/qmt-desktop-bridge.md) · [主站](https://www.kimiquant.cn/desktop) |
 
 ---
 
