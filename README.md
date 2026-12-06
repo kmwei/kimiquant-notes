@@ -16,6 +16,14 @@
 | [新股与可转债申购](strategies/ipo-ptrade/) | PTrade | 原始打新策略，按子市场调用申购接口；含运行条件与重复调用说明 |
 | [国债逆回购接口示例](examples/reverse-repo/) | QMT / PTrade | 两个平台的接口调用示例；不是完整自动交易策略 |
 
+## 免费工具
+
+| 工具 | 平台 | 说明 |
+| --- | --- | --- |
+| [QMT 自动启动和登录](tools/qmt-auto-login/) | Windows / QMT | 启动客户端、检测登录窗口，支持开机启动和可选自动填密 |
+
+更多策略代码与使用说明：[KimiQuant 官网](https://www.kimiquant.cn/notes/)。
+
 ## 先看这几篇
 
 最常被问到、也最容易踩的六个点：
