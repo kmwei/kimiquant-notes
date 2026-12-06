@@ -13,6 +13,8 @@
 | 策略 | 平台 | 说明 |
 | --- | --- | --- |
 | [七星 ETF 动量轮动](strategies/qixing-etf-ptrade/) | PTrade | 固定 ETF 池、25 日动量评分与单只持仓，包含完整源码及运行条件 |
+| [新股与可转债申购](strategies/ipo-ptrade/) | PTrade | 原始打新策略，按子市场调用申购接口；含运行条件与重复调用说明 |
+| [国债逆回购接口示例](examples/reverse-repo/) | QMT / PTrade | 两个平台的接口调用示例；不是完整自动交易策略 |
 
 ## 先看这几篇
 
