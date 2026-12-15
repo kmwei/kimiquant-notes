@@ -13,14 +13,14 @@
 | 策略 | 平台 | 说明 |
 | --- | --- | --- |
 | [七星 ETF 动量轮动](https://www.kimiquant.cn/notes/qixing-etf) | PTrade | 固定 ETF 池、25 日动量评分与单只持仓；完整源码通过官网单独购买或知识星球会员附件获取 |
-| [新股与可转债申购](strategies/ipo-ptrade/) | PTrade | 原始打新策略，按子市场调用申购接口；含运行条件与重复调用说明 |
-| [国债逆回购接口示例](examples/reverse-repo/) | QMT / PTrade | 两个平台的接口调用示例；不是完整自动交易策略 |
+| [新股与可转债申购](https://www.kimiquant.cn/notes/ipo) | PTrade | 原始打新策略，按子市场调用申购接口；含运行条件与重复调用说明，完整源码见本仓库 `strategies/ipo-ptrade/` |
+| [国债逆回购接口示例](https://www.kimiquant.cn/notes/reverse-repo) | QMT / PTrade | 两个平台的接口调用示例；不是完整自动交易策略，源码见本仓库 `examples/reverse-repo/` |
 
 ## 免费工具
 
 | 工具 | 平台 | 说明 |
 | --- | --- | --- |
-| [QMT 自动启动和登录](tools/qmt-auto-login/) | Windows / QMT | 启动客户端、检测登录窗口，支持开机启动和可选自动填密 |
+| [QMT 自动启动和登录](https://www.kimiquant.cn/tools/qmt-auto-login) | Windows / QMT | 启动客户端、检测登录窗口，支持开机启动和可选自动填密；完整源码见本仓库 `tools/qmt-auto-login/` |
 
 更多策略代码与使用说明：[KimiQuant 官网](https://www.kimiquant.cn/notes/)。
 

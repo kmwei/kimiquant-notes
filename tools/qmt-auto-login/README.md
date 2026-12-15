@@ -2,7 +2,7 @@
 
 Windows 桌面脚本：启动指定的 QMT 客户端，检测登录窗口和主界面；可选择使用客户端自带自动登录，或在登录窗口自动填入密码。它独立运行，不放在 QMT 策略编辑器中。
 
-**更多 QMT 教程、策略代码和问题排查：[KimiQuant 官网](https://www.kimiquant.cn/)**
+**网站使用说明、配置步骤和安全边界：[QMT 自动启动和登录辅助工具](https://www.kimiquant.cn/tools/qmt-auto-login)** · [更多 QMT 教程、策略代码和问题排查](https://www.kimiquant.cn/)
 
 ## 运行前准备
 
