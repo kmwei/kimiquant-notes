@@ -10,13 +10,74 @@
 
 ## 策略代码目录与开源示例
 
-开源策略代码集中目录：[strategies/README.md](strategies/README.md)。
+开源策略源码目录：[strategies/](strategies/)。下面的网站策略名单用于浏览介绍页；只有上表明确标注的项目提供 GitHub 源码。
 
 | 策略 | 平台 | 说明 |
 | --- | --- | --- |
 | [七星 ETF 动量轮动](https://www.kimiquant.cn/notes/qixing-etf) | PTrade | 固定 ETF 池、25 日动量评分与单只持仓；完整源码通过官网单独购买或知识星球会员附件获取 |
 | [新股与可转债申购源码](strategies/ipo-ptrade/) | PTrade | 原始打新策略，按子市场调用申购接口；含运行条件与重复调用说明；[网站说明](https://www.kimiquant.cn/notes/ipo) |
 | [国债逆回购接口示例源码](examples/reverse-repo/) | QMT / PTrade | 两个平台的接口调用示例；不是完整自动交易策略；[网站说明](https://www.kimiquant.cn/notes/reverse-repo) |
+
+## 网站策略名单
+
+以下链接指向 KimiQuant 网站的策略介绍页。付费策略源码仍通过网站或知识星球获取，不放在这个 GitHub 仓库。
+
+### 打板与短线接力
+
+- [一进二低开高开弱转强（QMT）](https://www.kimiquant.cn/notes/first-to-second-qmt)
+- [开盘极速打板（PTrade）](https://www.kimiquant.cn/notes/open-board-ptrade)
+- [回封打板（QMT原版）](https://www.kimiquant.cn/notes/rebreak-limit-qmt)
+- [低位3连阳·首板高开](https://www.kimiquant.cn/notes/low3-sbgk)
+- [低位3连阳首板接力（QMT）](https://www.kimiquant.cn/notes/low3-sbgk-qmt-relay)
+- [N型弱转强7种模式打板（PTrade）](https://www.kimiquant.cn/notes/n-weak-to-strong)
+- [隔日低吸及卖出（PTrade）](https://www.kimiquant.cn/notes/ptrade-overnight-low-buy-sell)
+
+### ETF轮动
+
+- [七星ETF动量轮动](https://www.kimiquant.cn/notes/qixing-etf)
+- [五福ETF轮动（五福闹新春）](https://www.kimiquant.cn/notes/wufu-etf)
+- [ETF周频动量轮动（QMT）](https://www.kimiquant.cn/notes/weekly-momentum-etf-qmt)
+- [ETF双池动量轮动](https://www.kimiquant.cn/notes/etf-dual-pool)
+- [三马策略（QMT）](https://www.kimiquant.cn/notes/sanma-qmt)
+- [三马策略（PTrade）](https://www.kimiquant.cn/notes/sanma-ptrade)
+
+### 小市值与选股
+
+- [PTrade每日调仓小市值与ETF回退](https://www.kimiquant.cn/notes/smallcap-etf-risk-parity-ptrade)
+- [多因子选股与动态风控（QMT）](https://www.kimiquant.cn/notes/multi-factor-risk-qmt)
+- [大小外轮动（PTrade）](https://www.kimiquant.cn/notes/style-rotation-ptrade)
+- [中小板指数小市值轮动（PTrade）](https://www.kimiquant.cn/notes/sme-smallcap-555-ptrade)
+- [20～50亿小市值五日调仓（PTrade）](https://www.kimiquant.cn/notes/smallcap-20-50-ptrade)
+- [均线上穿小市值（PTrade）](https://www.kimiquant.cn/notes/ma-crossover-smallcap-ptrade)
+- [小市值策略](https://www.kimiquant.cn/notes/smallcap)
+- [涨停基因小市值](https://www.kimiquant.cn/notes/limit-gene)
+- [低PB高ROE季度选股（PT）](https://www.kimiquant.cn/notes/pb-roe-quarterly-pt)
+- [红利股指数增强（PTrade）](https://www.kimiquant.cn/notes/dividend-enhancement-ptrade)
+- [牵牛线火箭选股（PTrade）](https://www.kimiquant.cn/notes/rocket-two-day-ptrade)
+- [缠论四买双周期（PTrade）](https://www.kimiquant.cn/notes/chan-four-buy-ptrade)
+
+### 尾盘选股
+
+- [14131尾盘交易选股（QMT分支01）](https://www.kimiquant.cn/notes/14131-tail-selection-qmt)
+- [尾盘选股文件买入](https://www.kimiquant.cn/notes/tail-file-buy)
+
+### 日内做T与网格
+
+- [固定价差回转](https://www.kimiquant.cn/notes/spread-reversal)
+- [非对称拐点网格（QMT）](https://www.kimiquant.cn/notes/asymmetric-inflection-grid-qmt)
+
+### 持仓管理与卖出
+
+- [持仓止盈止损追踪（PTrade）](https://www.kimiquant.cn/notes/hold-exit-monitor-ptrade)
+- [批量卖出策略（QMT）](https://www.kimiquant.cn/notes/batch-sell-qmt)
+- [分时均价线卖出](https://www.kimiquant.cn/notes/vwap-minute-exit)
+
+### 交易工具与其他
+
+- [定时撤挂单与盘口触发（QMT）](https://www.kimiquant.cn/notes/qmt-timed-orderbook)
+- [分时均线突破](https://www.kimiquant.cn/notes/vwap-minute-breakout)
+- [MACD 5分钟柱变化](https://www.kimiquant.cn/notes/macd-5m)
+- [准点对时高频申赎ETF](https://www.kimiquant.cn/notes/etf-timed-creation)
 
 ## 免费工具
 
