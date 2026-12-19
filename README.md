@@ -8,13 +8,28 @@
 
 ---
 
+## QMT 与 PTrade 量化策略开发
+
+**为什么目标持仓 500 股，最后却变成 700 股？** 第一笔买入 200 股还在途时，第二次检查仍可能读到原来的 300 股。若再次提交 200 股并且两笔都成交，持仓就会超过目标。
+
+运行 [Python 委托排查示例](examples/order_check.py)，用模拟数据对比未成交、部分成交和重复提交三种情况。只需 Python 3，无需券商账户。更多排查步骤见 [PTrade 委托与成交核对教程](https://www.kimiquant.cn/problems/ptrade-order-target-duplicate?utm_source=github&utm_medium=referral&utm_campaign=order_check)。
+
+| 想研究的问题 | 免费阅读 |
+| --- | --- |
+| 双向挂单只成交一边，第二天如何恢复？ | [PTrade 底仓做 T 与委托缓存](https://www.kimiquant.cn/notes/paired-t-ptrade?utm_source=github&utm_medium=referral&utm_campaign=order_check) |
+| 如何把放量筛选和盘中回撤确认分开？ | [QMT 均线上拐与隔日低吸](https://www.kimiquant.cn/notes/gxp-ma-volume-overnight-qmt?utm_source=github&utm_medium=referral&utm_campaign=order_check) |
+
+[按平台浏览量化策略库](https://www.kimiquant.cn/notes/?utm_source=github&utm_medium=referral&utm_campaign=order_check) · [查看知识星球会员权益与附件获取方式](https://www.kimiquant.cn/follow?utm_source=github&utm_medium=referral&utm_campaign=order_check)
+
+官网免费展示策略规则和代码片段，完整源码按平台单独购买。星球会员可下载对应帖子提供的附件，加入前请核对所需版本。
+
 ## 策略代码目录与开源示例
 
-开源策略源码目录：[strategies/](strategies/)。下面的网站策略名单用于浏览介绍页；只有上表明确标注的项目提供 GitHub 源码。
+开源策略源码目录：[strategies/](strategies/)。下面的网站策略名单用于浏览介绍页；仓库中可下载的示例以实际文件为准。
 
 | 策略 | 平台 | 说明 |
 | --- | --- | --- |
-| [七星 ETF 动量轮动](https://www.kimiquant.cn/notes/qixing-etf) | PTrade | 固定 ETF 池、25 日动量评分与单只持仓；完整源码通过官网单独购买或知识星球会员附件获取 |
+| [七星 ETF 动量轮动](https://www.kimiquant.cn/notes/qixing-etf) | QMT / PTrade | 固定 ETF 池、25 日动量评分与单只持仓；完整源码通过官网单独购买或知识星球会员附件获取 |
 | [新股与可转债申购源码](strategies/ipo-ptrade/) | PTrade | 原始打新策略，按子市场调用申购接口；含运行条件与重复调用说明；[网站说明](https://www.kimiquant.cn/notes/ipo) |
 | [国债逆回购接口示例源码](examples/reverse-repo/) | QMT / PTrade | 两个平台的接口调用示例；不是完整自动交易策略；[网站说明](https://www.kimiquant.cn/notes/reverse-repo) |
 
