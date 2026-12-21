@@ -25,6 +25,8 @@
 
 ## 策略代码目录与开源示例
 
+查找 QMT 策略 GitHub 示例或了解自动交易流程？可以先阅读 [QMT自动交易教程](https://www.kimiquant.cn/qmt-auto-trading)、[QMT策略源码目录](https://www.kimiquant.cn/qmt-strategy-code)和 [QMT下单接口说明](https://www.kimiquant.cn/qmt/passorder)。仓库中的示例和网站付费策略分别标注，使用前请核对适用平台与代码范围。
+
 开源策略源码目录：[strategies/](strategies/)。下面的网站策略名单用于浏览介绍页；仓库中可下载的示例以实际文件为准。
 
 | 策略 | 平台 | 说明 |
