@@ -6,6 +6,13 @@
 
 > 查函数签名请用 [API 快速查询](https://www.kimiquant.cn/tools/api)；本仓库负责「按现象找答案」，主站负责「按函数查用法」。
 
+## API 接口速查
+
+- [QMT 50 个常用接口](api/qmt/README.md) · 行情、委托、回调和财务数据
+- [PTrade 50 个常用接口](api/ptrade/README.md) · 历史行情、订单、持仓和定时任务
+
+每页附用途、检查示例和完整文档链接。示例仅检查接口是否存在，运行前请核对券商版本。
+
 ---
 
 ## QMT 与 PTrade 量化策略开发
