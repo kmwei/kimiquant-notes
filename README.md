@@ -1,5 +1,7 @@
 # KimiQuant 开发笔记
 
+[5 套可直接运行的 Python 持仓示例](examples/daily-rules/) · [下载与逐日核对教程](https://www.kimiquant.cn/free-strategies?utm_source=github&utm_medium=readme&utm_campaign=daily_rules)
+
 面向 QMT / PTrade 量化开发的踩坑笔记与选型索引。仓库只放原创短文和可跑示例，**不镜像官方手册**。
 
 完整手册、API 查询和问题页在主站：**https://www.kimiquant.cn**
