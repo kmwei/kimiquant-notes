@@ -8,6 +8,16 @@
 
 > 查函数签名请用 [API 快速查询](https://www.kimiquant.cn/tools/api)；本仓库负责「按现象找答案」，主站负责「按函数查用法」。
 
+## 从报错找到最小示例 / Troubleshooting
+
+Chinese-language API notes and runnable Python examples for QMT and PTrade. Start with the [offline examples](examples/daily-rules/) to inspect daily signals without a brokerage connection.
+
+| 现象 | 第一步 |
+| --- | --- |
+| No module named xtquant | [打印实际使用的解释器路径](https://www.kimiquant.cn/miniqmt-install?utm_source=github&utm_medium=readme&utm_campaign=notes) |
+| get_history 返回空表或 KeyError | [把请求缩小到一个标的、一个字段](https://www.kimiquant.cn/ptrade-history-empty?utm_source=github&utm_medium=readme&utm_campaign=notes) |
+| 两个版本在不同时间发出信号 | [下载 CSV 对齐行情时间和委托记录](https://www.kimiquant.cn/strategy-replay-guide?utm_source=github&utm_medium=readme&utm_campaign=notes) |
+
 ## API 接口速查
 
 - [QMT 50 个常用接口](api/qmt/README.md) · 行情、委托、回调和财务数据
