@@ -1,10 +1,10 @@
-# KimiQuant 开发笔记
+# KimiQuant 开发笔记｜QMT 与 PTrade Python 示例
 
 [5 套可直接运行的 Python 持仓示例](examples/daily-rules/) · [下载与逐日核对教程](https://www.kimiquant.cn/free-strategies?utm_source=github&utm_medium=readme&utm_campaign=daily_rules)
 
 面向 QMT / PTrade 量化开发的踩坑笔记与选型索引。仓库只放原创短文和可跑示例，**不镜像官方手册**。
 
-完整手册、API 查询和问题页在主站：**https://www.kimiquant.cn**
+[全部工具与文档](https://www.kimiquant.cn/tools/?utm_source=github&utm_medium=readme&utm_campaign=notes) · [券商软件下载](https://www.kimiquant.cn/download?utm_source=github&utm_medium=readme&utm_campaign=notes) · [QMT 回测教程](https://www.kimiquant.cn/notes/qmt-backtest-data-guide) · [PTrade 回测教程](https://www.kimiquant.cn/notes/ptrade-backtest-guide)
 
 > 查函数签名请用 [API 快速查询](https://www.kimiquant.cn/tools/api)；本仓库负责「按现象找答案」，主站负责「按函数查用法」。
 
@@ -17,13 +17,16 @@ Chinese-language API notes and runnable Python examples for QMT and PTrade. Star
 | No module named xtquant | [打印实际使用的解释器路径](https://www.kimiquant.cn/miniqmt-install?utm_source=github&utm_medium=readme&utm_campaign=notes) |
 | get_history 返回空表或 KeyError | [把请求缩小到一个标的、一个字段](https://www.kimiquant.cn/ptrade-history-empty?utm_source=github&utm_medium=readme&utm_campaign=notes) |
 | 两个版本在不同时间发出信号 | [下载 CSV 对齐行情时间和委托记录](https://www.kimiquant.cn/strategy-replay-guide?utm_source=github&utm_medium=readme&utm_campaign=notes) |
+| get_full_tick 中只有部分股票有数据 | [离线复现缺键、空快照和价格为零](examples/quote_check.py) · [QMT 接口示例](api/qmt/get_full_tick.md) |
+| 持仓量大于可卖数量 | [查询持仓和可用量](https://www.kimiquant.cn/qmt/get-trade-detail-data?utm_source=github&utm_medium=readme&utm_campaign=notes) |
+| 撤单请求发出后又收到成交回报 | [按委托号核对成交和撤销量](https://www.kimiquant.cn/notes/cancel?utm_source=github&utm_medium=readme&utm_campaign=notes) |
 
 ## API 接口速查
 
 - [QMT 50 个常用接口](api/qmt/README.md) · 行情、委托、回调和财务数据
 - [PTrade 50 个常用接口](api/ptrade/README.md) · 历史行情、订单、持仓和定时任务
 
-每页附用途、检查示例和完整文档链接。示例仅检查接口是否存在，运行前请核对券商版本。
+每页附用途、检查示例和完整文档链接。部分示例还会读取行情或账户数据，运行前请核对券商版本。
 
 ---
 
@@ -56,64 +59,80 @@ Chinese-language API notes and runnable Python examples for QMT and PTrade. Star
 
 ## 网站策略名单
 
-以下链接指向 KimiQuant 网站的策略介绍页。付费策略源码仍通过网站或知识星球获取，不放在这个 GitHub 仓库。
+按主题整理 50 个策略介绍页。同一策略在多个分类出现时只列一次，独立的平台版本分别保留。完整付费源码请通过网站或对应的知识星球附件获取。
+
+[按平台筛选](https://www.kimiquant.cn/notes/?utm_source=github&utm_medium=readme&utm_campaign=catalog) · [低位三连阳四个版本对照](https://www.kimiquant.cn/notes/low3-version-guide) · [四种 ETF 轮动规则对照](https://www.kimiquant.cn/notes/etf-rotation-comparison)
 
 ### 打板与短线接力
 
-- [一进二低开高开弱转强（QMT）](https://www.kimiquant.cn/notes/first-to-second-qmt)
-- [开盘极速打板（PTrade）](https://www.kimiquant.cn/notes/open-board-ptrade)
-- [回封打板（QMT原版）](https://www.kimiquant.cn/notes/rebreak-limit-qmt)
-- [低位3连阳·首板高开](https://www.kimiquant.cn/notes/low3-sbgk)
-- [低位3连阳首板接力（QMT）](https://www.kimiquant.cn/notes/low3-sbgk-qmt-relay)
-- [N型弱转强7种模式打板（PTrade）](https://www.kimiquant.cn/notes/n-weak-to-strong)
-- [隔日低吸及卖出（PTrade）](https://www.kimiquant.cn/notes/ptrade-overnight-low-buy-sell)
+- [连板分歧（QMT）](https://www.kimiquant.cn/notes/lianban-fenqi-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog) · 仅供回测研究
+- [连板分歧（PTrade）](https://www.kimiquant.cn/notes/lianban-fenqi-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog) · 仅供回测研究，09:31 会对组合内全部可卖持仓发出清仓委托，请勿接入实盘
+- [一进二低开高开弱转强（QMT）](https://www.kimiquant.cn/notes/first-to-second-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [开盘极速打板（PTrade）](https://www.kimiquant.cn/notes/open-board-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [回封打板（QMT原版）](https://www.kimiquant.cn/notes/rebreak-limit-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [低位3连阳·首板高开（QMT）](https://www.kimiquant.cn/notes/low3-sbgk?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [低位3连阳首板接力（QMT）](https://www.kimiquant.cn/notes/low3-sbgk-qmt-relay?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [低位3连阳首板接力（PTrade）](https://www.kimiquant.cn/notes/low3-sbgk-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [低位三连阳+首板高开（PTrade）](https://www.kimiquant.cn/notes/low3-firstboard-high-open-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [N型弱转强 7种模式打板（PTrade）](https://www.kimiquant.cn/notes/n-weak-to-strong?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [隔日低吸及卖出（PTrade）](https://www.kimiquant.cn/notes/ptrade-overnight-low-buy-sell?utm_source=github&utm_medium=readme&utm_campaign=catalog)
 
 ### ETF轮动
 
-- [七星ETF动量轮动](https://www.kimiquant.cn/notes/qixing-etf)
-- [五福ETF轮动（五福闹新春）](https://www.kimiquant.cn/notes/wufu-etf)
-- [ETF周频动量轮动（QMT）](https://www.kimiquant.cn/notes/weekly-momentum-etf-qmt)
-- [ETF双池动量轮动](https://www.kimiquant.cn/notes/etf-dual-pool)
-- [三马策略（QMT）](https://www.kimiquant.cn/notes/sanma-qmt)
-- [三马策略（PTrade）](https://www.kimiquant.cn/notes/sanma-ptrade)
+- [低波动ETF轮动与EPO权重优化（QMT）](https://www.kimiquant.cn/notes/lowvol-etf-epo-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [七星ETF动量轮动](https://www.kimiquant.cn/notes/qixing-etf?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [五福ETF轮动（五福闹新春）](https://www.kimiquant.cn/notes/wufu-etf?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [ETF周频动量轮动（QMT）](https://www.kimiquant.cn/notes/weekly-momentum-etf-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [ETF双池动量轮动](https://www.kimiquant.cn/notes/etf-dual-pool?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [三马策略（QMT）](https://www.kimiquant.cn/notes/sanma-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [三马策略（PTrade）](https://www.kimiquant.cn/notes/sanma-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
 
 ### 小市值与选股
 
-- [PTrade每日调仓小市值与ETF回退](https://www.kimiquant.cn/notes/smallcap-etf-risk-parity-ptrade)
-- [多因子选股与动态风控（QMT）](https://www.kimiquant.cn/notes/multi-factor-risk-qmt)
-- [大小外轮动（PTrade）](https://www.kimiquant.cn/notes/style-rotation-ptrade)
-- [中小板指数小市值轮动（PTrade）](https://www.kimiquant.cn/notes/sme-smallcap-555-ptrade)
-- [20～50亿小市值五日调仓（PTrade）](https://www.kimiquant.cn/notes/smallcap-20-50-ptrade)
-- [均线上穿小市值（PTrade）](https://www.kimiquant.cn/notes/ma-crossover-smallcap-ptrade)
-- [小市值策略](https://www.kimiquant.cn/notes/smallcap)
-- [涨停基因小市值](https://www.kimiquant.cn/notes/limit-gene)
-- [低PB高ROE季度选股（PT）](https://www.kimiquant.cn/notes/pb-roe-quarterly-pt)
-- [红利股指数增强（PTrade）](https://www.kimiquant.cn/notes/dividend-enhancement-ptrade)
-- [牵牛线火箭选股（PTrade）](https://www.kimiquant.cn/notes/rocket-two-day-ptrade)
-- [缠论四买双周期（PTrade）](https://www.kimiquant.cn/notes/chan-four-buy-ptrade)
+- [红利低波股票（PTrade）](https://www.kimiquant.cn/notes/dividend-lowvol-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [红利低波股票（QMT）](https://www.kimiquant.cn/notes/dividend-lowvol-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [PTrade每日调仓小市值与ETF回退](https://www.kimiquant.cn/notes/smallcap-etf-risk-parity-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [小市值与ETF双模块轮动（PTrade）](https://www.kimiquant.cn/notes/smallcap-etf-rotation-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [多因子选股与动态风控（QMT）](https://www.kimiquant.cn/notes/multi-factor-risk-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [均线上拐放量隔日低吸（QMT）](https://www.kimiquant.cn/notes/gxp-ma-volume-overnight-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [大小外轮动（PTrade）](https://www.kimiquant.cn/notes/style-rotation-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [中小板指数小市值轮动（PTrade）](https://www.kimiquant.cn/notes/sme-smallcap-555-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [20～50亿小市值五日调仓（PTrade）](https://www.kimiquant.cn/notes/smallcap-20-50-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [均线上穿小市值（PTrade）](https://www.kimiquant.cn/notes/ma-crossover-smallcap-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [小市值策略](https://www.kimiquant.cn/notes/smallcap?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [涨停基因小市值](https://www.kimiquant.cn/notes/limit-gene?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [低PB高ROE季度选股（PT）](https://www.kimiquant.cn/notes/pb-roe-quarterly-pt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [红利股指数增强（PTrade）](https://www.kimiquant.cn/notes/dividend-enhancement-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [牵牛线火箭选股（PTrade）](https://www.kimiquant.cn/notes/rocket-two-day-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [缠论四买双周期（PTrade）](https://www.kimiquant.cn/notes/chan-four-buy-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
 
 ### 尾盘选股
 
-- [14131尾盘交易选股（QMT分支01）](https://www.kimiquant.cn/notes/14131-tail-selection-qmt)
-- [尾盘选股文件买入](https://www.kimiquant.cn/notes/tail-file-buy)
+- [14131尾盘交易选股（QMT分支01）](https://www.kimiquant.cn/notes/14131-tail-selection-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [15131尾盘交易与选股（QMT分支02）](https://www.kimiquant.cn/notes/15131-tail-branch02-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [尾盘选股文件买入](https://www.kimiquant.cn/notes/tail-file-buy?utm_source=github&utm_medium=readme&utm_campaign=catalog)
 
 ### 日内做T与网格
 
-- [固定价差回转](https://www.kimiquant.cn/notes/spread-reversal)
-- [非对称拐点网格（QMT）](https://www.kimiquant.cn/notes/asymmetric-inflection-grid-qmt)
+- [小买小卖日内回转（QMT）](https://www.kimiquant.cn/notes/intraday-turn-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [底仓双向做T与多笔委托恢复（PTrade）](https://www.kimiquant.cn/notes/paired-t-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [成交额中线策略（PTrade）](https://www.kimiquant.cn/notes/turnover-mid-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [固定价差回转](https://www.kimiquant.cn/notes/spread-reversal?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [非对称拐点网格（QMT）](https://www.kimiquant.cn/notes/asymmetric-inflection-grid-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [KDJ股池买卖（PTrade）](https://www.kimiquant.cn/notes/kdj-pool-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
 
 ### 持仓管理与卖出
 
-- [持仓止盈止损追踪（PTrade）](https://www.kimiquant.cn/notes/hold-exit-monitor-ptrade)
-- [批量卖出策略（QMT）](https://www.kimiquant.cn/notes/batch-sell-qmt)
-- [分时均价线卖出](https://www.kimiquant.cn/notes/vwap-minute-exit)
+- [持仓止盈止损追踪（PTrade）](https://www.kimiquant.cn/notes/hold-exit-monitor-ptrade?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [批量卖出策略（QMT）](https://www.kimiquant.cn/notes/batch-sell-qmt?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [分时均价线卖出](https://www.kimiquant.cn/notes/vwap-minute-exit?utm_source=github&utm_medium=readme&utm_campaign=catalog)
 
 ### 交易工具与其他
 
-- [定时撤挂单与盘口触发（QMT）](https://www.kimiquant.cn/notes/qmt-timed-orderbook)
-- [分时均线突破](https://www.kimiquant.cn/notes/vwap-minute-breakout)
-- [MACD 5分钟柱变化](https://www.kimiquant.cn/notes/macd-5m)
-- [准点对时高频申赎ETF](https://www.kimiquant.cn/notes/etf-timed-creation)
+- [定时撤挂单与盘口触发（QMT）](https://www.kimiquant.cn/notes/qmt-timed-orderbook?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [分时均线突破](https://www.kimiquant.cn/notes/vwap-minute-breakout?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [MACD 5分钟柱变化](https://www.kimiquant.cn/notes/macd-5m?utm_source=github&utm_medium=readme&utm_campaign=catalog)
+- [准点对时高频申赎ETF](https://www.kimiquant.cn/notes/etf-timed-creation?utm_source=github&utm_medium=readme&utm_campaign=catalog)
 
 ## 免费工具
 
@@ -242,8 +261,8 @@ Chinese-language API notes and runnable Python examples for QMT and PTrade. Star
 
 | 策略 | 主站页 |
 | --- | --- |
-| 小市值（市值排序与空仓月） | [smallcap](https://www.kimiquant.cn/notes/smallcap) · [QMT](https://www.kimiquant.cn/notes/qmt-smallcap) · [PTrade](https://www.kimiquant.cn/notes/ptrade-smallcap) |
-| ETF 轮动 | [QMT](https://www.kimiquant.cn/notes/qmt-etf-rotate) · [PTrade](https://www.kimiquant.cn/notes/ptrade-etf-rotate) |
+| 小市值（市值排序与空仓月） | [小市值策略](https://www.kimiquant.cn/notes/smallcap) · [不同版本的选股规则](https://www.kimiquant.cn/notes/smallcap-strategy-comparison) |
+| ETF 轮动 | [七星固定池](https://www.kimiquant.cn/notes/qixing-etf) · [五福动态池](https://www.kimiquant.cn/notes/wufu-etf) |
 | 七星 ETF 动量轮动 | [qixing-etf](https://www.kimiquant.cn/notes/qixing-etf) |
 | 五福 ETF 轮动（动态池与防御） | [wufu-etf](https://www.kimiquant.cn/notes/wufu-etf) |
 | 准点对时高频申赎 ETF（毫秒窗口） | [etf-timed-creation](https://www.kimiquant.cn/notes/etf-timed-creation) |

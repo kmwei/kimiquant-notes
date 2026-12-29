@@ -16,6 +16,19 @@ def handlebar(C):
         print(C.get_full_tick(["000001.SZ"]))
 ```
 
+## 返回结果里少了一只股票怎么办？
+
+在仓库根目录运行 `python examples/quote_check.py`。这个[离线示例](../../examples/quote_check.py)只用 Python 标准库。它逐个检查请求的代码，避免第一只股票缺失时中断整批处理。
+
+| 模拟输入 | 应看到的结果 | 下一步 |
+| --- | --- | --- |
+| 返回中没有请求的代码 | 缺少代码 | 对比完整市场后缀 |
+| 代码对应空字典 | 空快照 | 核对交易时段与数据权限 |
+| 有时间字段但没有价格 | 缺少最新价 | 打印实际字段名 |
+| 最新价为 0 | 显示 0 | 单独核实报价有效性，不把零当作字段缺失 |
+
+[查看实时行情排查步骤](https://www.kimiquant.cn/qmt/get-full-tick?utm_source=github&utm_medium=api&utm_campaign=quote_check) · [历史回测取数说明](https://www.kimiquant.cn/problems/qmt-full-tick-backtest)
+
 ## 本地检查示例
 
 以下示例仅检查当前 Python 环境是否暴露接口，不调用交易函数。可在客户端策略环境中将命名空间传给 `describe`；ContextInfo 方法可同时传入上下文。部分内置接口无法通过 inspect 读取签名。
